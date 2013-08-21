@@ -10,6 +10,7 @@ This is the simplest example and requires no coding effort. Please refer to [[Ma
 The sample Http proxy simply forwards Http requests from clients (say browser) to a target server and relays the response received. You may configure different timeout parameters (more on this in later examples).
 
 Follow these steps to setup and run your first Phantom proxy:
+
 1. git clone Phantom - git@github.com:Flipkart/phantom.git
 1. Run `mvn clean install` in `sample-http-proxy` directory. This might take a while to download Phantom, Trooper and their dependencies from the various Maven repositories. 
 1. Run `java -cp "./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher ./src/main/resources/external/bootstrap.xml` in `sample-http-proxy` directory
