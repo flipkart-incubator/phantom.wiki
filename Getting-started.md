@@ -13,4 +13,8 @@ Follow these steps to setup and run your first Phantom proxy:
 
 1. git clone Phantom - git@github.com:Flipkart/phantom.git
 1. Run `mvn clean install` in `sample-http-proxy` directory. This might take a while to download Phantom, Trooper and their dependencies from the various Maven repositories. 
-1. Run ```xmljava -cp "./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher ./src/main/resources/external/bootstrap.xml``` in `sample-http-proxy` directory.
+1. Run 
+```xml
+java -cp "./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher ./src/main/resources/external/bootstrap.xml
+``` 
+in `sample-http-proxy` directory.
