@@ -6,4 +6,4 @@ Motivation for creating Phantom and design overview is described in this [Proxie
 The examples that follow explore the various uses of Phantom.
 
 ## Example: Http proxy in 5 minutes
-This is the simplest example and requires no coding effort. Please refer to [[Maven Dependencies]] to setup the requisite build environment.
+This is the simplest example and requires no coding effort. Please refer to [[Maven Dependencies]] to setup the requisite repository location in your Maven build settings.
