@@ -16,5 +16,7 @@ Follow these steps to setup and run your first Phantom proxy:
 1. Start the proxy in `sample-http-proxy` directory:
 
 ```xml
-java -cp "./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher ./src/main/resources/external/bootstrap.xml
+java -cp "./target/lib/*" \
+org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
+./src/main/resources/external/bootstrap.xml
 ``` 
