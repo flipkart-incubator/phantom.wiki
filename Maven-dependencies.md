@@ -17,7 +17,7 @@ Add the following repository to your Maven settings or POM build file to access 
 Phantom is made up of multiple modules. These modules allow users to compose/create proxies using existing proxy handlers and socket listeners (or) create own proxy implementations for protocols/transports that are yet not readily available in Phantom.
 Version of these artifacts map to stable releases. For e.g. **1.0.0** for Version 1.0.0.
 
-### Core Proxy artifacts
+### Proxy API
 | GroupID/Org | ArtifactID/Name | Description |
 |:------------|:----------------|:------------|
 | com.flipkart.phantom   | task   |     API interfaces for writing proxy handlers. Also contains implementation for an in-memory registry and a runtime repository for routing executions      
@@ -27,3 +27,14 @@ Version of these artifacts map to stable releases. For e.g. **1.0.0** for Versio
 |:------------|:----------------|:------------|
 | com.flipkart.phantom     | task-http   |    Http proxy handler implementation with connection pooling support      
 | com.flipkart.phantom     | task-thrift |    Thrift proxy handler implementation that works on IDL compiled interfaces
+
+### Runtime API
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.phantom     | runtime   |    Launches the JVM and contains a Netty NIO based socket listener for accepting requests. Also manages lifecycle of deployed proxy handlers. Has embedded Jetty based admin console.     
+
+### Runtime variants
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.phantom     | runtime-netty-uds   |    Runtime variant using UDS(Unix Domain Socket) transport for Netty NIO      
+| com.flipkart.phantom     | runtime-oio-uds |  Runtime variant using OIO(Old Java I/O) transport for UDS(Unix Domain Socket) 
