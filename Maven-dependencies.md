@@ -14,7 +14,7 @@ Add the following repository to your Maven settings or POM build file to access 
 ```
 
 ## Maven artifacts
-Information that follows is for developers who want to understand Phantom modules and use them to create own proxy implementations for protocols/transports that are yet not readily available in Phantom.
+Phantom is made up of multiple modules. These modules allow users to compose/create proxies using existing proxy handlers and socket listeners (or) create own proxy implementations for protocols/transports that are yet not readily available in Phantom.
 Version of these artifacts map to stable releases. For e.g. **1.0.0** for Version 1.0.0.
 
 ### Core Proxy artifacts
