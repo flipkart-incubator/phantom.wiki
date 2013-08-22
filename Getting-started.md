@@ -11,9 +11,9 @@ The sample Http proxy simply forwards Http requests from clients (say browser) t
 
 Follow these steps to setup and run your first Phantom proxy:
 
-1. git clone Phantom 
-1. Run `mvn clean install` in `sample-http-proxy` directory. This might take a while to download Phantom, Trooper and their dependencies from the various Maven repositories. 
-1. Start the proxy in `sample-http-proxy` directory:
+* git clone Phantom 
+* Run `mvn clean install` in `sample-http-proxy` directory. This might take a while to download Phantom, Trooper and their dependencies from the various Maven repositories. 
+* Start the proxy in `sample-http-proxy` directory:
 
 ```xml
 java -cp "./target/lib/*" \
@@ -21,7 +21,7 @@ org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 ./src/main/resources/external/bootstrap.xml
 ```
 
-1. A successful start will display a message like below on the console:
+* A successful start will display a message like below on the console:
 
 ```xml
 *************************************************************************
@@ -34,3 +34,7 @@ org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 *************************************************************************
 19:17:34.367 [main] INFO  o.t.p.r.i.bootstrap.spring.Bootstrap - ** Trooper Bootstrap complete **
 ```
+
+* Point your browser to `http://localhost:8080`. You should see the web-site configured in Http proxy config file located at: `sample-http-proxy/src/main/resources/external/spring-proxy-handler-config.xml`
+* The monitoring console is available at : `http://localhost:8081/admin/dashboard`. This is the Hystrix console for deployed handlers and commands - in case of this sample, it is just one.
+* The configuration console is available at : `http://localhost:8081/admin/configuration`. You may edit details like target host, port and the Http connection & operation timeout properties. Further options exist to control threadpools and proxy level timeouts (Hystrix properties). These are covered in more detailed examples.
