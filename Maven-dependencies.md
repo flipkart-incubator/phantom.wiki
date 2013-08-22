@@ -1,7 +1,7 @@
 This page lists Maven Dependencies for applications that intend to use Phantom proxies and/or its Libraries.
 
 ## Phantom release repository
-Phantom builds are distributed via the [Clojars](https://clojars.org/) community maintained repository for open source libraries. A sample Maven settings file with relevant public repositories is available here : [Maven user settings ](https://github.com/Flipkart/phantom/blob/master/docs/settings.xml) (**Note:** The artifactory settings may need to be suitably modified if you have a local instance or removed altogether if your build relies entirely on public repositories.)
+Phantom builds are distributed via the [Clojars](https://clojars.org/) community maintained repository for open source libraries. A sample Maven settings file with relevant public repositories is available here : [Maven user settings ](https://github.com/Flipkart/phantom/blob/master/docs/settings.xml) (Note : The artifactory settings may need to be suitably modified if you have a local instance or removed altogether if your build relies entirely on public repositories.)
 
 Add the following repository to your Maven settings or POM build file to access releases builds:
 
@@ -12,3 +12,18 @@ Add the following repository to your Maven settings or POM build file to access 
     <url>https://clojars.org/repo</url>
 </repository>
 ```
+
+## Maven artifacts
+Information that follows is for developers who want to understand Phantom modules and use them to create own proxy implementations for protocols/transports that are yet not readily available in Phantom.
+Version of these artifacts map to stable releases. For e.g. **1.0.0** for Version 1.0.0.
+
+### Core Proxy artifacts
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.phantom   | task   |     API interfaces for writing proxy handlers. Also contains implementation for an in-memory registry and a runtime repository for routing executions      
+
+### Protocol & Transport specific Proxy handlers
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.phantom     | task-http   |    Http proxy handler implementation with connection pooling support      
+| com.flipkart.phantom     | task-thrift |    Thrift proxy handler implementation that works on IDL compiled interfaces
