@@ -11,3 +11,41 @@ This Maven artifacts follows the same versioning number as Phantom releases and 
 | GroupID/Org | ArtifactID/Name | Version |
 |:------------|:----------------|:------------|
 | com.flipkart.phantom    | netty-uds   |  $Phantom_release_version           
+
+## Building the transport
+Build is required only if code is modified, else use stable releases from distribution repository.
+* git clone Phantom
+* cd to netty-uds
+* run "mvn clean install"
+
+## Using the transport
+A Netty Bootstrap may be created using this transport as follows:
+```xml
+OioServerSocketChannelFactory serverSocketChannelFactory = new OioServerSocketChannelFactory(this.getServerExecutors(), this.getWorkerExecutors());
+serverSocketChannelFactory.setSocketFile(this.socketFile);
+Bootstrap bootstrap = new ServerBootstrap(serverSocketChannelFactory);
+```
+A complete implementation of a Netty server instance that follows the Phantom server API is available here:
+[Phantom UDS Netty Server](https://github.com/Flipkart/phantom/blob/master/runtime-netty-uds/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/UDSNettyServer.java)
+
+A sample Spring based configuration snippet of a Phantom UDS Netty Server and its channel handler pipeline factory:
+
+```xml
+<!-- UDS Netty Server -->
+<bean id="udsServer" class= "com.flipkart.phantom.runtime.impl.server.netty.UDSNettyServer">
+	<property name="socketName" value="${proxy.core.server.uds.socketName}" />
+	<property name="socketDir" value="${proxy.core.server.uds.socketDir}" />
+	<property name="defaultChannelGroup" ref="defaultChannelGroup"/>
+	<property name="pipelineFactory" ref="commandChannelPipelineFactoryUDS"/>
+ </bean>		 
+<!--  ChannelHandlerPipelineFactory for Command protocol -->
+<bean id="commandChannelPipelineFactoryUDS" class="com.flipkart.phantom.runtime.impl.server.netty.ChannelHandlerPipelineFactory">
+	<property name="channelHandlerBeanNamesMap">
+		<map>
+			<entry key="commandBufferDecoder" value="commandBufferDecoder"/>				
+			<entry key="commandHandler" value="commandProcessingChannelHandler"/>
+		</map>
+	</property>
+</bean>		
+8< .... ignoring config for beans like commandBufferDecoder and commandProcessingChannelHandler .... >8
+```
