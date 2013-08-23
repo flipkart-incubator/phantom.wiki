@@ -38,3 +38,9 @@ Version of these artifacts map to stable releases. For e.g. **1.0.0** for Versio
 |:------------|:----------------|:------------|
 | com.flipkart.phantom     | runtime-netty-uds   |    Runtime variant using UDS(Unix Domain Socket) transport for Netty NIO      
 | com.flipkart.phantom     | runtime-oio-uds |  Runtime variant using OIO(Old Java I/O) transport for UDS(Unix Domain Socket) 
+
+### Protocol & Transport specific Netty implementations
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.phantom     | channel-handler-http   |    Simple Netty Channel Handler implementation for Http
+| com.flipkart.phantom     | channel-handler-thrift |  Thrift transport for Netty using ChannelBuffer, and custom implementations of ReplayingDecoder and SimpleChannelUpstreamHandler
