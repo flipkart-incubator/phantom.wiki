@@ -22,13 +22,13 @@ Version of these artifacts map to stable releases. For e.g. **1.0.0** for Versio
 |:------------|:----------------|:------------|
 | com.flipkart.phantom   | task   |     API interfaces for writing proxy handlers. Also contains implementation for an in-memory registry and a runtime repository for routing executions      
 
-### Protocol & Transport specific Proxy handlers
+### Protocol & Transport specific Proxy API implementations
 | GroupID/Org | ArtifactID/Name | Description |
 |:------------|:----------------|:------------|
 | com.flipkart.phantom     | task-http   |    Http proxy handler implementation with connection pooling support      
 | com.flipkart.phantom     | task-thrift |    Thrift proxy handler implementation that works on IDL compiled interfaces
 
-### Runtime API
+### Runtime
 | GroupID/Org | ArtifactID/Name | Description |
 |:------------|:----------------|:------------|
 | com.flipkart.phantom     | runtime   |    Launches the JVM and contains a Netty NIO based socket listener for accepting requests. Also manages lifecycle of deployed proxy handlers. Has embedded Jetty based admin console.     
@@ -44,3 +44,21 @@ Version of these artifacts map to stable releases. For e.g. **1.0.0** for Versio
 |:------------|:----------------|:------------|
 | com.flipkart.phantom     | channel-handler-http   |    Simple Netty Channel Handler implementation for Http
 | com.flipkart.phantom     | channel-handler-thrift |  Thrift transport for Netty using ChannelBuffer, and custom implementations of ReplayingDecoder and SimpleChannelUpstreamHandler
+
+### Dashboard
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.phantom     | dashboard   |    Aggregated Monitoring dashboard for a cluster of deployed Proxy servers
+
+### Netty UDS transport
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.phantom     | netty-uds   |    A UDS transport for Netty. Useful for high volume calls to Netty on localhost i.e. avoids the TCP stack and issues of frequent open/close of sockets. 
+
+### Samples
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.phantom     | sample-http-proxy   |    Simple Http Proxy server
+| com.flipkart.phantom     | sample-thrift-proxy   |    Simple Thrift Proxy server
+| com.flipkart.phantom     | sample-task-proxy   |    Simple Command protocol Proxy server
+     
