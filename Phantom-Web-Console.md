@@ -9,3 +9,5 @@ A single command explained:
 ![Command](https://github.com/Netflix/Hystrix/wiki/images/dashboard-annoted-circuit-640.png)
 
 For more information, have a look at: https://github.com/Netflix/Hystrix/wiki/Dashboard
+
+###  Configuration
