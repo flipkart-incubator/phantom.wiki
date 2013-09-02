@@ -94,3 +94,6 @@ org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 java -cp "./target/*:./target/lib/*" thrift.ArithmeticClient
 ```
 * You should be able to see Thrift method calls invoked by the client showing up on the monitoring console available at : `http://localhost:8081/admin/dashboard`. This is the Hystrix console for deployed Thrift services - in case of this sample, it is just one. 
+
+# More Phantom Examples
+Refer to [[Writing your own proxy using Phantom]] for details around customizing Phantom support for Http and Thrift and writing your own proxy for other standard or custom protocols. 
