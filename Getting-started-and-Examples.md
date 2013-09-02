@@ -37,7 +37,7 @@ org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 
 * Point your browser to `http://localhost:8080`. You should see the web-site configured in Http proxy config file located at: `sample-http-proxy/src/main/resources/external/spring-proxy-handler-config.xml`
 * The monitoring console is available at : `http://localhost:8081/admin/dashboard`. This is the Hystrix console for deployed handlers and commands - in case of this sample, it is just one.
-* The configuration console is available at : `http://localhost:8081/admin/configuration`. You may edit details like target host, port and the Http connection & operation timeout properties. For example change the host to another website, save changes and refresh `http://localhost:8080` - you should now see contents of the website that the config is pointing to. Further options exist to control threadpools and proxy level timeouts (Hystrix properties). These are covered in more detailed examples.
+* The configuration console is available at : `http://localhost:8081/admin/configuration` with details like Proxy port, target host, port and the Http connection & operation timeout properties. You may change the host to another website, save changes and refresh `http://localhost:8080` - you should see contents of the website that the config is now pointing to. Further options exist to control threadpools and proxy level timeouts (Hystrix properties). These are covered in more detailed examples.
 
 ## Example: Thrift proxy in 5 minutes
 This is a simple Thrift proxy and requires no coding effort. Please refer to [[Maven Dependencies]] to setup the requisite repository location in your Maven build settings.
@@ -54,9 +54,9 @@ service ArithmeticService {
 ```
 
 The `sample-thrift-proxy` module has the following:
-* An implementation of the Arithmetic service as described by the IDL above : [Service Interface Implementation](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/ArithmeticServiceImpl.java) , [Sample Server](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/Server.java). Note : the Server is running on port: **8082**
-* An implementation of an Arithmetic client that invokes methods on the service a number of times : [Arithmetric client](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/ArithmeticClient.java). Note that the client is pointing to proxy port: **8080**
-* Phantom configuration to deploy a proxy for the Arithmetic service : `sample-thrift-proxy/src/main/resources/external/spring-proxy-handler-config.xml`. Note: the proxy is running on port: **8080** and its configuration points to the actual target Thrift service running on port **8082**
+* An implementation of the Arithmetic service as described by the IDL above : [Service Interface Implementation](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/ArithmeticServiceImpl.java) , [Sample Server](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/Server.java). Note - the Server is set to run on port: **8082**
+* An implementation of an Arithmetic client that invokes methods on the service a number of times : [Arithmetric client](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/ArithmeticClient.java). Note - the client is pointing to proxy port: **8080**
+* Phantom configuration to deploy a proxy for the Arithmetic service : `sample-thrift-proxy/src/main/resources/external/spring-proxy-handler-config.xml`. Note: the proxy is set to run on port: **8080** and its configuration points to the actual target Thrift service set to run on port: **8082**
 
 Follow these steps to setup and run your first Phantom Thrift proxy:
 
@@ -88,9 +88,9 @@ org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 19:17:34.367 [main] INFO  o.t.p.r.i.bootstrap.spring.Bootstrap - ** Trooper Bootstrap complete **
 ```
 
-* The configuration console is available at : `http://localhost:8081/admin/configuration` with details like Thrift service, target host, port and the Thrift timeout properties. 
+* The configuration console is available at : `http://localhost:8081/admin/configuration` with details like Proxy port, Thrift service, target host, port and the Thrift timeout properties. 
 * Now run the Arithmetic client in `sample-thrift-proxy` directory to generate a number of requests to the proxy:
 ```xml
 java -cp "./target/*:./target/lib/*" thrift.ArithmeticClient
 ```
-* You should be able to see the Thrift method calls showing up on the monitoring console available at : `http://localhost:8081/admin/dashboard`. This is the Hystrix console for deployed Thrift services - in case of this sample, it is just one. 
+* You should be able to see Thrift method calls invoked by the client showing up on the monitoring console available at : `http://localhost:8081/admin/dashboard`. This is the Hystrix console for deployed Thrift services - in case of this sample, it is just one. 
