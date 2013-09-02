@@ -52,3 +52,7 @@ service ArithmeticService {
     long multiply(1:int num1, 2:int num2),
 }
 ```
+
+The `sample-thrift-proxy` module has the following:
+* An implementation of the Arithmetic service as described by the IDL above : [Interface Implementation](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/ArithmeticServiceImpl.java) [Sample Server](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/Server.java)
+* An implementation of an Arithmetic client that invokes methods on the server a number of times : [Arithmetric client](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/Server.java)
