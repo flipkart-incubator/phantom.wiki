@@ -56,3 +56,33 @@ service ArithmeticService {
 The `sample-thrift-proxy` module has the following:
 * An implementation of the Arithmetic service as described by the IDL above : [Interface Implementation](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/ArithmeticServiceImpl.java) , [Sample Server](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/Server.java)
 * An implementation of an Arithmetic client that invokes methods on the server a number of times : [Arithmetric client](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/Server.java)
+* Phantom configuration to deploy a proxy for the Arithmetic service
+
+Follow these steps to setup and run your first Phantom Thrift proxy:
+
+* git clone Phantom 
+* Run `mvn clean install` in `sample-thrift-proxy` directory. This might take a while to download Phantom, Trooper and their dependencies from the various Maven repositories. 
+* Start the proxy in `sample-thrift-proxy` directory:
+
+```xml
+java -cp "./target/lib/*" \
+org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
+./src/main/resources/external/bootstrap.xml
+```
+
+* A successful start will display a message like below on the console:
+
+```xml
+*************************************************************************
+ Trooper __
+      __/  \         Runtime Nature : SERVER
+   __/  \__/         Component Container : com.flipkart.phantom.runtime.impl.spring.ServiceProxyComponentContainer
+  /  \__/  \         Startup Time : 2,320 ms
+  \__/  \__/         Host Name:ReguMac.local
+     \__/
+*************************************************************************
+19:17:34.367 [main] INFO  o.t.p.r.i.bootstrap.spring.Bootstrap - ** Trooper Bootstrap complete **
+```
+
+* The monitoring console is available at : `http://localhost:8081/admin/dashboard`. This is the Hystrix console for deployed handlers and commands - in case of this sample, it is just one.
+* The configuration console is available at : `http://localhost:8081/admin/configuration`. You may edit details like target host, port and the Thrift timeout properties.
