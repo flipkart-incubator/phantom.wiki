@@ -9,7 +9,7 @@ The examples that follow explore the various uses of Phantom.
 This is the simplest example and requires no coding effort. Please refer to [[Maven Dependencies]] to setup the requisite repository location in your Maven build settings.
 The sample Http proxy simply forwards Http requests from clients (say browser) to a target server and relays the response received. You may configure different timeout parameters (more on this in later examples).
 
-Follow these steps to setup and run your first Phantom proxy:
+Follow these steps to setup and run your first Phantom Http proxy:
 
 * git clone Phantom 
 * Run `mvn clean install` in `sample-http-proxy` directory. This might take a while to download Phantom, Trooper and their dependencies from the various Maven repositories. 
@@ -38,3 +38,17 @@ org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 * Point your browser to `http://localhost:8080`. You should see the web-site configured in Http proxy config file located at: `sample-http-proxy/src/main/resources/external/spring-proxy-handler-config.xml`
 * The monitoring console is available at : `http://localhost:8081/admin/dashboard`. This is the Hystrix console for deployed handlers and commands - in case of this sample, it is just one.
 * The configuration console is available at : `http://localhost:8081/admin/configuration`. You may edit details like target host, port and the Http connection & operation timeout properties. For example change the host to another website, save changes and refresh `http://localhost:8080` - you should now see contents of the website that the config is pointing to. Further options exist to control threadpools and proxy level timeouts (Hystrix properties). These are covered in more detailed examples.
+
+## Example: Thrift proxy in 5 minutes
+This is a simple Thrift proxy and requires no coding effort. Please refer to [[Maven Dependencies]] to setup the requisite repository location in your Maven build settings.
+The sample Thrift proxy simply forwards Thrift requests from clients to a target server where an "Arithmetic" server is deployed and relays the response received. The Arithmetic server's Thrift IDL is as follows:
+  
+```xml
+namespace java thrift  
+typedef i64 long
+typedef i32 int
+service ArithmeticService {  
+    long add(1:int num1, 2:int num2),
+    long multiply(1:int num1, 2:int num2),
+}
+```
