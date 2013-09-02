@@ -1,6 +1,10 @@
 ### Table of Contents
 * [Phantom Wiki Home](https://github.com/Flipkart/phantom/wiki)
-* [[Getting Started and Examples]]
 * [[Maven dependencies]]
+* [[Getting Started and Examples]]
+* [[Writing your own proxy using Phantom]]
+    * [[Custom Http proxy]]
+    * [[Custom Thrift proxy]]
+* [[Phantom Architecture]]
 * [[Phantom Libraries]]
     * [[Unix Domain Socket transport for Netty]]
