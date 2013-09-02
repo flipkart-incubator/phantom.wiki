@@ -86,3 +86,11 @@ org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 
 * The monitoring console is available at : `http://localhost:8081/admin/dashboard`. This is the Hystrix console for deployed handlers and commands - in case of this sample, it is just one.
 * The configuration console is available at : `http://localhost:8081/admin/configuration`. You may edit details like target host, port and the Thrift timeout properties.
+* Next start up the target Thrift server on localhost by running:
+```xml
+java -cp "./target/*:./target/lib/*" thrift.Server
+```
+* Now run the Arithmetic client to a number of requests to the proxy by running:
+```xml
+java -cp "./target/*:./target/lib/*" thrift.ArithmeticClient
+```
