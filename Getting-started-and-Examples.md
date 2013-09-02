@@ -41,7 +41,7 @@ org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 
 ## Example: Thrift proxy in 5 minutes
 This is a simple Thrift proxy and requires no coding effort. Please refer to [[Maven Dependencies]] to setup the requisite repository location in your Maven build settings.
-The sample Thrift proxy simply forwards Thrift requests from clients to a target server where an "Arithmetic" server is deployed and relays the response received. The Arithmetic server's Thrift IDL is as follows:
+The sample Thrift proxy simply forwards Thrift requests from clients to a target server where an "Arithmetic" service is deployed and relays the response received. The Arithmetic service's Thrift IDL is as follows:
   
 ```xml
 namespace java thrift  
@@ -54,18 +54,22 @@ service ArithmeticService {
 ```
 
 The `sample-thrift-proxy` module has the following:
-* An implementation of the Arithmetic service as described by the IDL above : [Interface Implementation](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/ArithmeticServiceImpl.java) , [Sample Server](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/Server.java)
-* An implementation of an Arithmetic client that invokes methods on the server a number of times : [Arithmetric client](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/Server.java)
+* An implementation of the Arithmetic service as described by the IDL above : [Service Interface Implementation](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/ArithmeticServiceImpl.java) , [Sample Server](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/Server.java)
+* An implementation of an Arithmetic client that invokes methods on the service a number of times : [Arithmetric client](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/ArithmeticClient.java)
 * Phantom configuration to deploy a proxy for the Arithmetic service
 
 Follow these steps to setup and run your first Phantom Thrift proxy:
 
 * git clone Phantom 
 * Run `mvn clean install` in `sample-thrift-proxy` directory. This might take a while to download Phantom, Trooper and their dependencies from the various Maven repositories. 
+* Next start up the target Thrift server in `sample-thrift-proxy` directory on localhost by running:
+```xml
+java -cp "./target/*:./target/lib/*" thrift.Server
+```
 * Start the proxy in `sample-thrift-proxy` directory:
 
 ```xml
-java -cp "./target/lib/*" \
+java -cp "./target/*:./target/lib/*" \
 org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 ./src/main/resources/external/bootstrap.xml
 ```
@@ -84,13 +88,9 @@ org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 19:17:34.367 [main] INFO  o.t.p.r.i.bootstrap.spring.Bootstrap - ** Trooper Bootstrap complete **
 ```
 
-* The monitoring console is available at : `http://localhost:8081/admin/dashboard`. This is the Hystrix console for deployed handlers and commands - in case of this sample, it is just one.
-* The configuration console is available at : `http://localhost:8081/admin/configuration`. You may edit details like target host, port and the Thrift timeout properties.
-* Next start up the target Thrift server on localhost by running:
-```xml
-java -cp "./target/*:./target/lib/*" thrift.Server
-```
-* Now run the Arithmetic client to a number of requests to the proxy by running:
+* The monitoring console is available at : `http://localhost:8081/admin/dashboard`. This is the Hystrix console for deployed Thrift services - in case of this sample, it is just one.
+* The configuration console is available at : `http://localhost:8081/admin/configuration` with details like Thrift service, target host, port and the Thrift timeout properties.
+* Now run the Arithmetic client to generate a number of requests to the proxy by running:
 ```xml
 java -cp "./target/*:./target/lib/*" thrift.ArithmeticClient
 ```
