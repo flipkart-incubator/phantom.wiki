@@ -19,3 +19,10 @@ The layer abstraction in the design helps to:
 * Create protocol specific codecs – e.g. Http, Thrift. Adding a new Thrift proxy end-point requires only configuration edits, no code change needed. 
 * Automatic wrapping of API calls with Hystrix commands with reasonable defaults for Thread/Semaphore isolation and Thread pools. Users of Phantom are not required to program to the Hystrix API and focus on implementing service calls and fallback behavior. Fallback behavior is influenced by configured parameters(timeouts, thread pool size) and real time statistics comprising latent requests, thread-pool rejections and failure counts (see Hystrix’s support for this : [How Hystrix works](https://github.com/Netflix/Hystrix/wiki/How-it-Works)) 
 * Define an API layer for calling services. This is optional and promotes request-response data driven interfaces. 
+
+## Phantom technology stack
+Phantom is inspired by [Twitter Finagle](https://github.com/twitter/finagle) and leverages capabilities from the following technologies:
+* [Netty](http://netty.io/) - Used to implement socket listeners that handle incoming proxy requests
+* [Unix Domain Sockets](https://en.wikipedia.org/wiki/Unix_domain_socket) - Highly efficient socket library suited for high volume IPC
+* [Netflix Hystrix](https://github.com/Netflix/Hystrix) - Resilience and Fault tolerance framework that supports multiple levels of call isolation, fallback and monitoring.
+* [Trooper](https://github.com/regunathb/Trooper) - Library of extensions and utilities over [Spring](https://github.com/SpringSource/spring-framework) that provides Bootstrapping, classpath & configpath scanning, Component API Lifecycle Management.
