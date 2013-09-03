@@ -13,3 +13,9 @@ The Phantom closely resembles a [Reverse Proxy](http://en.wikipedia.org/wiki/Rev
 The following infographic highlights layers, key technologies and component groups in the Phantom system design:
 
 ![Phantom system design](https://github.com/Flipkart/phantom/raw/master/docs/Phantom%20architecture.png)
+
+The layer abstraction in the design helps to: 
+* Support incoming requests using a number of protocols and transports. New ones (say UDP) may be added as needed. Mixing different incoming(e.g Http) and outgoing (e.g. Thrift) transports are also supported. 
+* Create protocol specific codecs – e.g. Http, Thrift. Adding a new Thrift proxy end-point requires only configuration edits, no code change needed. 
+* Automatic wrapping of API calls with Hystrix commands with reasonable defaults for Thread/Semaphore isolation and Thread pools. Users of Phantom are not required to program to the Hystrix API and focus on implementing service calls and fallback behavior. Fallback behavior is influenced by configured parameters(timeouts, thread pool size) and real time statistics comprising latent requests, thread-pool rejections and failure counts (see Hystrix’s support for this : [How Hystrix works](https://github.com/Netflix/Hystrix/wiki/How-it-Works)) 
+* Define an API layer for calling services. This is optional and promotes request-response data driven interfaces. 
