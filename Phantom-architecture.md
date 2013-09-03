@@ -11,4 +11,5 @@ The Phantom closely resembles a [Reverse Proxy](http://en.wikipedia.org/wiki/Rev
 
 ## System Design
 The following infographic highlights layers, key technologies and component groups in the Phantom system design:
+
 ![Phantom system design](https://github.com/Flipkart/phantom/raw/master/docs/Phantom%20architecture.png)
