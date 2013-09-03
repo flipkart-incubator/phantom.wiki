@@ -32,5 +32,6 @@ Phantom is inspired by [Twitter Finagle](https://github.com/twitter/finagle) and
 ## Phantom modules
 The [[Maven dependencies]] page lists the various modules of Phantom along-with a brief description of the contained implementation. You may re-visit the page to understand how the design layers and component grouping described in this page map to implementation modules.
 
-## API
-  
+## Extensibility
+Phantom and the technology stack it leverages has reasonable API and configurability which enable developers to create new proxy implementations. The extension mechanisms include:
+* Socket Listeners - These are implemented either as regular Java I/O socket listeners (or) Netty Bootstrap, and supporting classes. Phantom abstracts some of this behavior in API and implementations like : [NetworkServer](https://github.com/Flipkart/phantom/blob/master/runtime/src/main/java/com/flipkart/phantom/runtime/spi/server/NetworkServer.java) , [UDSOIOServer](https://github.com/Flipkart/phantom/blob/master/runtime-oio-uds/src/main/java/com/flipkart/phantom/runtime/impl/server/oio/UDSOIOServer.java), [UDSNettyServer](https://github.com/Flipkart/phantom/blob/master/runtime-netty-uds/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/UDSNettyServer.java) , [TCPNettyServer](https://github.com/Flipkart/phantom/blob/master/runtime/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/TCPNettyServer.java)
