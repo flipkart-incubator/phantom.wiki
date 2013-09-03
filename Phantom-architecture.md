@@ -8,3 +8,7 @@ The Phantom closely resembles a [Reverse Proxy](http://en.wikipedia.org/wiki/Rev
 * Provide Reasonable fallbacks around failures – the exact behavior can be service specific 
 * Support for multiple protocols and codecs in order to enable transparent proxying – Unix Domain Sockets, TCP/IP and Http, Thrift 
 * High performance runtime with low overhead – ability for a single local instance to handle hundreds of millions of API/Service calls per day 
+
+## System Design
+The following infographic highlights layers, key technologies and component groups in the Phantom system design:
+![Phantom system design](https://github.com/Flipkart/phantom/blob/master/docs/Phantom%20architecture.png)
