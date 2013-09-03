@@ -26,3 +26,9 @@ Phantom is inspired by [Twitter Finagle](https://github.com/twitter/finagle) and
 * [Unix Domain Sockets](https://en.wikipedia.org/wiki/Unix_domain_socket) - Highly efficient socket library suited for high volume IPC
 * [Netflix Hystrix](https://github.com/Netflix/Hystrix) - Resilience and Fault tolerance framework that supports multiple levels of call isolation, fallback and monitoring.
 * [Trooper](https://github.com/regunathb/Trooper) - Library of extensions and utilities over [Spring](https://github.com/SpringSource/spring-framework) that provides Bootstrapping, classpath & configpath scanning, Component API Lifecycle Management.
+
+## Phantom modules
+The [[Maven dependencies]] page lists the various modules of Phantom along-with a brief description of the contained implementation. You may re-visit the page to understand how the design layers and component grouping described in this page map to implementation modules.
+
+## API
+  
