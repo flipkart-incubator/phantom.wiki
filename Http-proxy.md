@@ -6,11 +6,23 @@ A typical Http proxy for accessing upstream services (say JSON/REST or XML/REST)
 * Proxy handler - processes Http commands and relays it to the target server. This is available in the [task-http](https://github.com/Flipkart/phantom/tree/master/task-http) module
 
 Follow the instructions below to configure your Http proxy:
-* Create a file by name `spring-proxy-listener-config.xml` and configure the TCP socket listener bean, the Channel pipeline factory, Http proxy and handler beans and the Phantom registry and repository beans (or) simply copy this file from `sample-http-proxy` Maven module. Note that path `src/main/resources/external` must be preserved as the location for this file. The following configuration is worth noting:
+* Create a file by name `spring-proxy-listener-config.xml` and configure the TCP socket listener, the Channel pipeline factory, Http proxy and handlers, and the Phantom registry and repository beans (or) simply copy this file from `sample-http-proxy` Maven module. **Note**: the path `src/main/resources/external` must be preserved as the location for this file. The following bean configuration is worth noting:
 ```xml
 <bean id="httpRequestHandler" class="com.flipkart.phantom.runtime.impl.server.netty.handler.http.HttpChannelHandler" scope="prototype">
     <property name="repository" ref="httpProxyRepository"/>
     <property name="httpProxy" value="flipkart" />
 </bean>
 ```
+This implies that all Http requests handled by the "_httpRequestHandler_" is routed to a proxy by name "_flipkart_". However, it may be desirable to have separate proxy configurations by request-type (GET/POST) or by URI parameters that identify an action/route. In order to do this, you will need to customize the `com.flipkart.phantom.runtime.impl.server.netty.handler.http.HttpChannelHandler` to map each request-type/ action/route to an independent proxy like:
+```xml
+<bean id="httpRequestHandler" class="com.xxx.phantom.runtime.impl.server.netty.handler.http.MyHttpChannelHandler" scope="prototype">
+    <property name="repository" ref="httpProxyRepository"/>
+    <property name="proxyMap">
+        <map>
+            <entry key="GET" value="listingProxy" />
+            <entry key="POST" value="updateProxy" />
+        </map> 
+    </property>
+</bean>
+``` 
 * Create a file by name `spring-proxy-handler-config.xml` in the same location and configure the proxy beans.
