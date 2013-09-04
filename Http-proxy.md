@@ -26,4 +26,31 @@ This implies that all Http requests handled by the _"httpRequestHandler"_ is rou
     </property>
 </bean>
 ```
-* Create a file by name `spring-proxy-handler-config.xml` in the same location and configure the proxy beans.
+* Create a file by name `spring-proxy-handler-config.xml` in the same location and configure the proxy beans like:
+```xml
+<!-- http proxy for GET-->
+<bean id="getHttpProxy" class="com.flipkart.phantom.http.impl.SimpleHttpProxy">
+    <property name="name" value="listingProxy" />
+    <property name="pool" ref="listingConnectionPool" />
+</bean>
+<!-- http proxy for POST-->
+<bean id="postHttpProxy" class="com.flipkart.phantom.http.impl.SimpleHttpProxy">
+    <property name="name" value="updateProxy" />
+    <property name="pool" ref="updateConnectionPool" />
+</bean>
+
+<!-- http connection pool for GET -->
+<bean id="listingConnectionPool" class="com.flipkart.phantom.http.impl.HttpConnectionPool">
+    <property name="host" value="http://api.twitter.com/1.1/" />
+    <property name="port" value="80" />
+    <property name="connectionTimeout" value="2000" />
+    <property name="operationTimeout" value="500" />
+</bean>
+<!-- http connection pool for POST -->
+<bean id="updateConnectionPool" class="com.flipkart.phantom.http.impl.HttpConnectionPool">
+    <property name="host" value="http://api.twitter.com/1.1/" />
+    <property name="port" value="80" />
+    <property name="connectionTimeout" value="2000" />
+    <property name="operationTimeout" value="1000" />
+</bean>
+```
