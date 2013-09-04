@@ -4,3 +4,13 @@ A typical Http proxy for accessing upstream services (say JSON/REST or XML/REST)
 * Http Codecs - interpret Http protocol semantics. This is readily available as Netty Http codecs
 * Resilience and fault tolerance integration - to support timeouts, synchronous and asynchronous invocation and fallbacks. This is available in the [channel-handler-http](https://github.com/Flipkart/phantom/tree/master/channel-handler-http) module
 * Proxy handler - processes Http commands and relays it to the target server. This is available in the [task-http](https://github.com/Flipkart/phantom/tree/master/task-http) module
+
+Follow the instructions below to configure your Http proxy:
+* Create a file by name `spring-proxy-listener-config.xml` and configure the TCP socket listener bean, the Channel pipeline factory, Http proxy and handler beans and the Phantom registry and repository beans (or) simply copy this file from `sample-http-proxy` Maven module. Note that path `src/main/resources/external` must be preserved as the location for this file. The following configuration is worth noting:
+```xml
+<bean id="httpRequestHandler" class="com.flipkart.phantom.runtime.impl.server.netty.handler.http.HttpChannelHandler" scope="prototype">
+    <property name="repository" ref="httpProxyRepository"/>
+    <property name="httpProxy" value="flipkart" />
+</bean>
+```
+* Create a file by name `spring-proxy-handler-config.xml` in the same location and configure the proxy beans.
