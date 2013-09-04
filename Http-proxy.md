@@ -1,1 +1,6 @@
-WIP
+The Http proxy implements the Phantom extensibility support as described in [[Phantom architecture]].
+A typical Http proxy for accessing upstream services (say JSON/REST or XML/REST) requires the following capabilities:
+* TCP socket listener - that can receive Http requests. This is available as  [TCPNettyServer](https://github.com/Flipkart/phantom/blob/master/runtime/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/TCPNettyServer.java) in the [runtime](https://github.com/Flipkart/phantom/tree/master/runtime) module.
+* Http Codecs - interpret Http protocol semantics. This is readily available as Netty Http codecs
+* Resilience and fault tolerance integration - to support timeouts, synchronous and asynchronous invocation and fallbacks. This is available in the [channel-handler-http](https://github.com/Flipkart/phantom/tree/master/channel-handler-http) module
+* Proxy handler - processes Http commands and relays it to the target server. This is available in the [task-http](https://github.com/Flipkart/phantom/tree/master/task-http) module
