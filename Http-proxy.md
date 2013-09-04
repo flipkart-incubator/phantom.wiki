@@ -10,10 +10,10 @@ Follow the instructions below to configure your Http proxy:
 ```xml
 <bean id="httpRequestHandler" class="com.flipkart.phantom.runtime.impl.server.netty.handler.http.HttpChannelHandler" scope="prototype">
     <property name="repository" ref="httpProxyRepository"/>
-    <property name="httpProxy" value="flipkart" />
+    <property name="httpProxy" value="defaultProxy" />
 </bean>
 ```
-This implies that all Http requests handled by the "_httpRequestHandler_" is routed to a proxy by name "_flipkart_". However, it may be desirable to have separate proxy configurations by request-type (GET/POST) or by URI parameters that identify an action/route. In order to do this, you will need to customize the `com.flipkart.phantom.runtime.impl.server.netty.handler.http.HttpChannelHandler` to map each request-type/ action/route to an independent proxy like:
+This implies that all Http requests handled by the _"httpRequestHandler"_ is routed to a proxy by name _"defaultProxy"_. However, it may be desirable to have separate proxy configurations by request-type (GET/POST) or by URI parameters that identify an action/route. In order to do this, you will need to customize the `com.flipkart.phantom.runtime.impl.server.netty.handler.http.HttpChannelHandler` to map each request-type/ action/route to an independent proxy like:
 
 ```xml
 <bean id="httpRequestHandler" class="com.xxx.phantom.runtime.impl.server.netty.handler.http.MyHttpChannelHandler" scope="prototype">
@@ -25,6 +25,5 @@ This implies that all Http requests handled by the "_httpRequestHandler_" is rou
         </map> 
     </property>
 </bean>
-``` 
-
+```
 * Create a file by name `spring-proxy-handler-config.xml` in the same location and configure the proxy beans.
