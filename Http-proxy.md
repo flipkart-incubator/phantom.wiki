@@ -13,6 +13,7 @@ Follow the instructions below to configure your Http proxy:
     <property name="httpProxy" value="defaultProxy" />
 </bean>
 ```
+
 This implies that all Http requests handled by the _"httpRequestHandler"_ is routed to a proxy by name _"defaultProxy"_. However, it may be desirable to have separate proxy configurations by request-type (GET/POST) or by URI parameters that identify an action/route. In order to do this, you will need to customize the `com.flipkart.phantom.runtime.impl.server.netty.handler.http.HttpChannelHandler` to map each request-type/ action/route to an independent proxy like:
 
 ```xml
@@ -54,3 +55,8 @@ This implies that all Http requests handled by the _"httpRequestHandler"_ is rou
     <property name="operationTimeout" value="1000" />
 </bean>
 ```
+The following configuration options and features are worth noting:
+   * Each proxy uses a pool configuration. Internally, this creates a Http connection pool for each configuration
+   * The Http host and port of the target server are configurable on the pool
+   * Http connection timeout may be configured
+   * Operation timeout is a very important configuration to ensure fail-fast behavior, prevent resource locking and trigger the fallback behavior.
