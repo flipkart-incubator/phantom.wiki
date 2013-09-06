@@ -1,1 +1,22 @@
-WIP
+Phantom is fairly modular, thanks in part to the underlying technology stack. Extensibility is described here : [[Phantom architecture]]. Understanding how Netty works is a a requisite starting point : [Netty Channel Pipeline](http://docs.jboss.org/netty/3.2/api/org/jboss/netty/channel/ChannelPipeline.html) 
+All presently supported transport/protocol implementations in Phantom leverage this extensibility and are available as independent libraries/Maven modules that may be re-used to build a proxy for a yet-to-be-supported protocol/transport.
+
+The following examples are discussed for illustration purposes:
+
+## MySQL proxy
+This proxy might be implemented as follows:
+* Re-use the TCP socket listener - one that can receive MySQL requests. This is available as  [TCPNettyServer](https://github.com/Flipkart/phantom/blob/master/runtime/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/TCPNettyServer.java) in the [runtime](https://github.com/Flipkart/phantom/tree/master/runtime) module
+* Bulk of the work in this proxy would be to implement Netty Codecs for interpreting the MySQL wire-level protocol and handling things like : framing of incoming bytes, interpreting commands/function calls and data associated with it. See Thrift implementation details such as : [ThriftChannelHandler](https://github.com/Flipkart/phantom/blob/master/channel-handler-thrift/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/handler/thrift/ThriftChannelHandler.java) , [ThriftNettyChannelBuffer](https://github.com/Flipkart/phantom/blob/master/channel-handler-thrift/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/channel/thrift/ThriftNettyChannelBuffer.java) , [ThriftBufferDecoder](https://github.com/Flipkart/phantom/blob/master/channel-handler-thrift/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/decoder/thrift/ThriftBufferDecoder.java) , [ThriftProxyExecutor](https://github.com/Flipkart/phantom/blob/master/task-thrift/src/main/java/com/flipkart/phantom/thrift/impl/ThriftProxyExecutor.java) , [ProxyServiceClient](https://github.com/Flipkart/phantom/blob/master/task-thrift/src/main/java/com/flipkart/phantom/thrift/impl/ProxyServiceClient.java) , [ThriftProxy](https://github.com/Flipkart/phantom/blob/master/task-thrift/src/main/java/com/flipkart/phantom/thrift/impl/ThriftProxy.java)
+
+## Avro proxy over Http
+Avro is a data serialization system that can piggy-back on multiple transports/protocols. Building an Avro proxy on Http should be fairly straight-forward and may be implemented as follows:
+* Re-use the TCP socket listener - one that can receive Http requests containing Avro serialized data. This is available as  [TCPNettyServer](https://github.com/Flipkart/phantom/blob/master/runtime/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/TCPNettyServer.java) in the [runtime](https://github.com/Flipkart/phantom/tree/master/runtime) module
+* Re-use the Netty Http codecs to interpret the Http protocol and extract the request body data for each request. Also re-use the Http Channel handler implementation from Phantom [channel-handler-http](https://github.com/Flipkart/phantom/tree/master/channel-handler-http)
+* Re-use or write a proxy similar to the [HttpProxy](https://github.com/Flipkart/phantom/blob/master/task-http/src/main/java/com/flipkart/phantom/http/impl/HttpProxy.java) in the [task-http](https://github.com/Flipkart/phantom/tree/master/task-http) module that can relay the entire Http request to the target service.
+
+## Avro proxy on UDP
+Creating the Avro proxy on the UDP protocol would require the following steps:
+
+* Write a Phantom UDP socket listener that extends [AbstractNettyNetworkServer](https://github.com/Flipkart/phantom/blob/master/runtime/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/AbstractNettyNetworkServer.java) available in the [runtime](https://github.com/Flipkart/phantom/tree/master/runtime) module. The TCP implementation : [TCPNettyServer](https://github.com/Flipkart/phantom/blob/master/runtime/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/TCPNettyServer.java) can serve as handy reference.
+* Re-use Netty UDP codecs and supporting classes for interpreting the UDP protocol. See : [DatagramChannelFactory](http://docs.jboss.org/netty/3.2/api/org/jboss/netty/channel/socket/DatagramChannelFactory.html)
+* Write a proxy similar to the [HttpProxy](https://github.com/Flipkart/phantom/blob/master/task-http/src/main/java/com/flipkart/phantom/http/impl/HttpProxy.java) in the [task-http](https://github.com/Flipkart/phantom/tree/master/task-http) module that can relay the entire UDP request to the target service.
