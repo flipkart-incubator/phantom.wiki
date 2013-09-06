@@ -2,6 +2,7 @@
 * [Phantom Wiki Home](https://github.com/Flipkart/phantom/wiki)
 * [[Maven dependencies]]
 * [[Getting Started and Examples]]
+* [[Phantom monitoring and admin console]]
 * [[Writing your own proxy using Phantom]]
     * [[Http proxy]]
     * [[Thrift proxy]]
