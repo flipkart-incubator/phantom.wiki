@@ -10,15 +10,16 @@ Follow the instructions below to configure your Http proxy:
 ```xml
 <bean id="httpRequestHandler" class="com.flipkart.phantom.runtime.impl.server.netty.handler.http.HttpChannelHandler" scope="prototype">
     <property name="repository" ref="httpProxyRepository"/>
-    <property name="httpProxy" value="defaultProxy" />
+    <property name="defaultProxy" value="defaultProxy" />
 </bean>
 ```
 
-This implies that all Http requests handled by the _"httpRequestHandler"_ is routed to a proxy by name _"defaultProxy"_. However, it may be desirable to have separate proxy configurations by request-type (GET/POST) or by URI parameters that identify an action/route. In order to do this, you will need to customize the `com.flipkart.phantom.runtime.impl.server.netty.handler.http.HttpChannelHandler` to map each request-type/ action/route to an independent proxy like:
+This implies that all Http requests handled by the _"httpRequestHandler"_ is routed to a proxy by name _"defaultProxy"_. However, it may be desirable to have separate proxy configurations by request-method (GET/POST) or by URI parameters that identify an action/route. In order to do this, you will need to use `com.flipkart.phantom.runtime.impl.server.netty.handler.http.MethodRoutingHttpChannelHandler` or customize the `com.flipkart.phantom.runtime.impl.server.netty.handler.http.RoutingHttpChannelHandler` to map each request-method/ action/route to an independent proxy like:
 
 ```xml
-<bean id="httpRequestHandler" class="com.xxx.phantom.runtime.impl.server.netty.handler.http.MyHttpChannelHandler" scope="prototype">
+<bean id="httpRequestHandler" class="com.flipkart.phantom.runtime.impl.server.netty.handler.http.MethodRoutingHttpChannelHandler" scope="prototype">
     <property name="repository" ref="httpProxyRepository"/>
+    <property name="defaultProxy" value="defaultProxy"/>
     <property name="proxyMap">
         <map>
             <entry key="GET" value="listingProxy" />
@@ -29,6 +30,12 @@ This implies that all Http requests handled by the _"httpRequestHandler"_ is rou
 ```
 * Create a file by name `spring-proxy-handler-config.xml` in the same location and configure the proxy beans like:
 ```xml
+<!-- default http proxy -->
+<bean id="defaultProxy" class="com.flipkart.phantom.http.impl.SimpleHttpProxy">
+    <property name="name" value="defaultProxy" />
+    <property name="pool" ref="listingConnectionPool" />
+</bean>
+
 <!-- http proxy for GET-->
 <bean id="getHttpProxy" class="com.flipkart.phantom.http.impl.SimpleHttpProxy">
     <property name="name" value="listingProxy" />
@@ -42,17 +49,17 @@ This implies that all Http requests handled by the _"httpRequestHandler"_ is rou
 
 <!-- http connection pool for GET -->
 <bean id="listingConnectionPool" class="com.flipkart.phantom.http.impl.HttpConnectionPool">
-    <property name="host" value="http://api.twitter.com/1.1/" />
+    <property name="host" value="www.flipkart.com" />
     <property name="port" value="80" />
-    <property name="connectionTimeout" value="2000" />
-    <property name="operationTimeout" value="500" />
+    <property name="connectionTimeout" value="10000" />
+    <property name="operationTimeout" value="1000" />
 </bean>
 <!-- http connection pool for POST -->
 <bean id="updateConnectionPool" class="com.flipkart.phantom.http.impl.HttpConnectionPool">
-    <property name="host" value="http://api.twitter.com/1.1/" />
+    <property name="host" value="www.flipkart.com" />
     <property name="port" value="80" />
-    <property name="connectionTimeout" value="2000" />
-    <property name="operationTimeout" value="1000" />
+    <property name="connectionTimeout" value="10000" />
+    <property name="operationTimeout" value="2000" />
 </bean>
 ```
 The following configuration options and features are worth noting:
@@ -60,3 +67,5 @@ The following configuration options and features are worth noting:
    * The Http host and port of the target server are configurable on the pool
    * Http connection timeout may be configured
    * Operation timeout is a very important configuration to ensure fail-fast behavior, prevent resource locking and trigger the fallback behavior.
+
+Full sample listener and proxy handler configurations are available here : [Routing Listener Configuration](https://github.com/Flipkart/phantom/blob/master/sample-http-proxy/src/main/resources/external/spring-proxy-listener-config_Routing_Sample.xml) , [Routing proxy handler configuration](https://github.com/Flipkart/phantom/blob/master/sample-http-proxy/src/main/resources/external/spring-proxy-handler-config_Routing_Sample.xml)
