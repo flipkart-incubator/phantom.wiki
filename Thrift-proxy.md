@@ -3,3 +3,8 @@ It requires the following capabilities for it to behave as a totally transparent
 * TCP socket listener - that can receive Thrift requests. This is available as  [TCPNettyServer](https://github.com/Flipkart/phantom/blob/master/runtime/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/TCPNettyServer.java) in the [runtime](https://github.com/Flipkart/phantom/tree/master/runtime) module.
 * Thrift Codecs & Request processing - processes Thrift commands and relays it to the target server. This is available in the [channel-handler-thrift](https://github.com/Flipkart/phantom/tree/master/channel-handler-thrift) module
 * Resilience and fault tolerance integration - to support timeouts, synchronous and asynchronous invocation and fallbacks. This is available in the [task-thrift](https://github.com/Flipkart/phantom/tree/master/task-thrift) module.
+
+Follow the instructions below to configure your Http proxy:
+* Phantom uses Java Reflection to determine method signatures of the target Thrift service. It follows the code generation scheme provided by Thrift 0.9 IDL compiler. *Note:* The dependency on Thrift 0.9 is only compile time. The target service may run on any Thrift version (versions 0.2 through 0.9). Follow these steps to expose your Thrift interface:
+   * Generate Java sources by running the Thrift 0.9 IDL compiler on the target service's Thrift IDL file. 
+   * Add the Java sources or compiled binaries archive(.jar) to your Maven module's dependency. For example see [ArithmeticService](https://github.com/Flipkart/phantom/blob/master/sample-thrift-proxy/src/main/java/thrift/ArithmeticService.java) source added to the `sample-thrift-proxy` module source. 
