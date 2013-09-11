@@ -2,3 +2,8 @@ Phantom is a high performance proxy for accessing distributed services. It is an
 * Proxy for protocols like Http and Thrift - for e.g. protecting a website/app from latent upstream services
 * Build Composite services that delegate to a number of upstream services - for e.g. a Mobile API platform
 * Deploy highly localized business logic - for e.g. rule based ordering of results from a service call 
+
+Motivation for creating Phantom and design overview 
+is described in this [Proxies for resilience and fault tolerance in SOA](http://tech-blog.flipkart.net/2013/07/proxies-for-resilience-and-fault-tolerance-in-distributed-soa) blog post.
+
+Content delivery web-sites like [Flipkart](http://www.flipkart.com) fall under the category of highly-available and latency-sensitive service clients. Web pages are often implemented using diverse technology stacks that may include (and not limited to) non-threaded applications like PHP, Ruby, Python, etc.
