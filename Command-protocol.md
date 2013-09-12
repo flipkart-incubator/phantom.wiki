@@ -35,3 +35,21 @@ The Command protocol continues to be supported by Phantom. The Command protocol 
 * Command Codecs - interpret Command protocol semantics. This is available in the [runtime](https://github.com/Flipkart/phantom/tree/master/runtime) module.
 * Request processing - processes Command protocol calls and relay it to the target handler. This is available in the [runtime](https://github.com/Flipkart/phantom/tree/master/runtime) module.
 * Resilience and fault tolerance integration - to support timeouts, synchronous and asynchronous invocation and fallbacks. This is available in the [task](https://github.com/Flipkart/phantom/tree/master/task) module.
+
+Follow the instructions below to configure your Command proxy:
+* Create a file by name `spring-proxy-listener-config.xml` and configure the TCP or UDS socket listener, the Channel pipeline factory, Command proxy handler, and the Phantom registry and repository beans (or) simply copy this file from `sample-task-proxy` Maven module. **Note**: the path `src/main/resources/external` must be preserved as the location for this file. The following bean configurations are worth noting:
+```xml
+<bean id="commandBufferDecoder" class="com.flipkart.phantom.runtime.impl.server.netty.decoder.command.CommandBufferDecoder" scope="prototype"/>
+<bean id="commandProcessingChannelHandler" class="com.flipkart.phantom.runtime.impl.server.netty.handler.command.CommandProcessingChannelHandler" scope="prototype">
+    <property name="defaultChannelGroup" ref="defaultChannelGroup"/>
+    <property name="repository" ref="taskHandlerRepository"/>
+</bean>
+```
+* Create a file by name `spring-proxy-handler-config.xml` in the same location and configure the proxy beans like:
+```xml
+<bean class="com.flipkart.phantom.sample.handler.ArithmeticTaskHandler"></bean>
+```
+The following configuration options and features are worth noting:
+   * This example uses the TCP socket listener. You may use the UDS listener if required. Here again you have a choice of using either the Netty based UDS listener or the Java Old I/O based UDS listener.
+
+Full sample listener and proxy handler configurations are available here : [Routing Listener Configuration](https://github.com/Flipkart/phantom/blob/master/sample-task-proxy/src/main/resources/external/spring-proxy-listener-config.xml) , [Routing proxy handler configuration](https://github.com/Flipkart/phantom/blob/master/sample-task-proxy/src/main/resources/external/spring-proxy-handler-config.xml)
