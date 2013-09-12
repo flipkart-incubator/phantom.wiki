@@ -72,5 +72,12 @@ The following configuration options and features are worth noting:
 ```
    * Sample configuration for using the Java Old I/O based UDS listener:
 ```xml
+<!-- UDS OIO Server -->
+<bean id="udsOIOServer" class= "com.flipkart.phantom.runtime.impl.server.oio.UDSOIOServer">
+    <property name="socketName" value="${proxy.core.server.uds.socketName}" />
+    <property name="socketDir" value="${proxy.core.server.uds.socketDir}" />
+    <property name="repository" ref="taskHandlerRepository"/>		
+</bean>
 ```
+
 Full sample listener and proxy handler configurations using Netty are available here : [Command proxy Listener Configuration](https://github.com/Flipkart/phantom/blob/master/sample-task-proxy/src/main/resources/external/spring-proxy-listener-config.xml) , [Command proxy handler configuration](https://github.com/Flipkart/phantom/blob/master/sample-task-proxy/src/main/resources/external/spring-proxy-handler-config.xml)
