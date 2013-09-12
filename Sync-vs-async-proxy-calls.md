@@ -21,7 +21,7 @@ This configuration is effective at the layer where protocol specific request pro
 ```
 ### Async execution of all calls to a specific Handler 
 Handler specific enabling of async processing may be required if a socket is required to process both sync and async invocations. This can be enabled on a per handler basis by setting a property like:
-`com.flipkart.phantom.task.spi.AbstractHandler.setCallInvocationType(AbstractHandler.ASYNC_CALL)`. This is a one time setting for a handler and is usually done at initialization (within class constructor) or specified via dependency-injection in the Spring beans file like:
+`com.flipkart.phantom.task.spi.AbstractHandler.setCallInvocationType(AbstractHandler.ASYNC_CALL)`. This is a one time setting for a handler and is usually done at initialization (say within class constructor) or specified via dependency-injection in the Spring beans as follows:
 ```xml
 <bean class="com.flipkart.phantom.sample.handler.ArithmeticTaskHandler">
    <property name="callInvocationType" value="1"/>
