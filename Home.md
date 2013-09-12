@@ -25,6 +25,15 @@ The following illustrations from Siddhartha Reddy's(Architect at Flipkart) prese
 <td><img src="https://github.com/Flipkart/phantom/raw/master/docs/Logging-agent.png"</img></td>
 </tr>
 <tr><td colspan="2"><b>Composing service responses using a proxy</b></td></tr>
-<td colspan="2"><img src="https://github.com/Flipkart/phantom/raw/master/docs/Composing-service-responses.png"</img></td>
+<td colspan="2" align="center"><img src="https://github.com/Flipkart/phantom/raw/master/docs/Composing-service-responses.png"</img></td>
+<tr><td colspan="2"><b>Loading application config from a DB</b></td></tr>
+<tr>
+<td>Directly from PHP - multiple DB calls(one connection per call)</td>
+<td>Using a proxy(fk-w3-agent aka Phantom)</td>
+</tr>
+<tr>
+<td><img src="https://github.com/Flipkart/phantom/raw/master/docs/Config-php.png"</img></td>
+<td><img src="https://github.com/Flipkart/phantom/raw/master/docs/Config-agent.png"</img></td>
+</tr>
 <tr><td colspan="2"></td></tr>
 </table>
