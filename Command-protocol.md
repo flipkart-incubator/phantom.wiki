@@ -81,3 +81,5 @@ The following configuration options and features are worth noting:
 ```
 
 Full sample listener and proxy handler configurations using Netty are available here : [Command proxy Listener Configuration](https://github.com/Flipkart/phantom/blob/master/sample-task-proxy/src/main/resources/external/spring-proxy-listener-config.xml) , [Command proxy handler configuration](https://github.com/Flipkart/phantom/blob/master/sample-task-proxy/src/main/resources/external/spring-proxy-handler-config.xml)
+
+The `sample-task-proxy` module has a sample [Phantom PHP client](https://github.com/Flipkart/phantom/blob/master/sample-task-proxy/src/main/php/PhantomClient.php) for accessing Phantom proxy using the Command protocol.
