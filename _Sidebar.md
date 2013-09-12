@@ -6,7 +6,9 @@
 * [[Writing your own proxy using Phantom]]
     * [[Http proxy]]
     * [[Thrift proxy]]
+    * [[Command Protocol]]
     * [[Other Protocol proxy]]
+* Sync vs Async proxy calls
 * [[Phantom Architecture]]
 * [[Phantom Libraries]]
     * [[Unix Domain Socket transport for Netty]]
