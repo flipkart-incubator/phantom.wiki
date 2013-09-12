@@ -1,0 +1,1 @@
+Phantom proxies support synchronous and asynchronous(fire-and-forget) invocations. Sync calls are used mostly for user-facing functions while async invocation may be suited for logging and metrics collection where execution guarantees are not needed (or) where the end user is unaffected by delayed execution - resulting in success or failure.
