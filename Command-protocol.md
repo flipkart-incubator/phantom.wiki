@@ -1,4 +1,4 @@
-The Command protocol was evolved at Flipkart and is used by PHP processes to communicate with the fk-w3-agent. The fk-w3-agent is a Phantom predecessor proxy daemon.
+The Command protocol was evolved at Flipkart and is used by PHP processes(web-site content delivery application) to communicate with the fk-w3-agent. The fk-w3-agent is a Phantom predecessor proxy daemon.
 The Command protocol is defined as follows:
 
 ```xml
@@ -29,3 +29,9 @@ Response from Command execution has this structure:
 | data bytes |
 +------------+
 ```
+
+The Command protocol continues to be supported by Phantom. The Command protocol proxy requires following capabilities:
+* Socket listener - that can receive Command requests. This is available as  [TCPNettyServer](https://github.com/Flipkart/phantom/blob/master/runtime/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/TCPNettyServer.java) in the [runtime](https://github.com/Flipkart/phantom/tree/master/runtime) module.  A more efficient Unix Domain Sockets based listener, suitable for local access, is available as [UDSNettyServer](https://github.com/Flipkart/phantom/blob/master/runtime-netty-uds/src/main/java/com/flipkart/phantom/runtime/impl/server/netty/UDSNettyServer.java) in the [runtime-netty-uds](https://github.com/Flipkart/phantom/tree/master/runtime-netty-uds) and a Java Old I/O (OIO) variant is available as [UDSOIOServer](https://github.com/Flipkart/phantom/blob/master/runtime-oio-uds/src/main/java/com/flipkart/phantom/runtime/impl/server/oio/UDSOIOServer.java) in the [runtime-oio-uds](https://github.com/Flipkart/phantom/tree/master/runtime-oio-uds) module.
+* Command Codecs - interpret Command protocol semantics. This is available in the [runtime](https://github.com/Flipkart/phantom/tree/master/runtime) module.
+* Request processing - processes Command protocol calls and relay it to the target handler. This is available in the [runtime](https://github.com/Flipkart/phantom/tree/master/runtime) module.
+* Resilience and fault tolerance integration - to support timeouts, synchronous and asynchronous invocation and fallbacks. This is available in the [task](https://github.com/Flipkart/phantom/tree/master/task) module.
