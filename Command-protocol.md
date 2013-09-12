@@ -52,4 +52,4 @@ Follow the instructions below to configure your Command proxy:
 The following configuration options and features are worth noting:
    * This example uses the TCP socket listener. You may use the UDS listener if required. Here again you have a choice of using either the Netty based UDS listener or the Java Old I/O based UDS listener.
 
-Full sample listener and proxy handler configurations are available here : [Routing Listener Configuration](https://github.com/Flipkart/phantom/blob/master/sample-task-proxy/src/main/resources/external/spring-proxy-listener-config.xml) , [Routing proxy handler configuration](https://github.com/Flipkart/phantom/blob/master/sample-task-proxy/src/main/resources/external/spring-proxy-handler-config.xml)
+Full sample listener and proxy handler configurations are available here : [Command proxy Listener Configuration](https://github.com/Flipkart/phantom/blob/master/sample-task-proxy/src/main/resources/external/spring-proxy-listener-config.xml) , [Command proxy handler configuration](https://github.com/Flipkart/phantom/blob/master/sample-task-proxy/src/main/resources/external/spring-proxy-handler-config.xml)
