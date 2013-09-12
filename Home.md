@@ -15,21 +15,21 @@ However, the process-per-request model of these technologies result in applicati
 The following illustrations from a presentation on [Lessons from scaling the Flipkart website](http://www.slideshare.net/slashn/slash-n-tech-talk-track-2-website-architecturemistakes-learnings-siddhartha-reddy) demonstrate the benefits of using a proxy:
 
 <table>
-<tr><td colspan="2"><b>Writing application logs to a file</b></td></tr>
+<tr><td colspan="2">Writing application logs to a file</td></tr>
 <tr>
 <td>Directly from PHP</td>
-<td>Using a proxy(fk-w3-agent aka Phantom)</td>
+<td>Using a proxy(fk-w3-agent i.e Phantom)</td>
 </tr>
 <tr>
 <td><img src="https://github.com/Flipkart/phantom/raw/master/docs/Logging-php.png"</img></td>
 <td><img src="https://github.com/Flipkart/phantom/raw/master/docs/Logging-agent.png"</img></td>
 </tr>
-<tr><td colspan="2"><b>Composing service responses using a proxy</b></td></tr>
+<tr><td colspan="2">Composing service responses using a proxy</td></tr>
 <td colspan="2" align="center"><img src="https://github.com/Flipkart/phantom/raw/master/docs/Composing-service-responses.png"</img></td>
-<tr><td colspan="2"><b>Loading application config from a DB</b></td></tr>
+<tr><td colspan="2">Loading application config from a DB</td></tr>
 <tr>
 <td>Directly from PHP - multiple DB calls(one connection per call)</td>
-<td>Using a proxy(fk-w3-agent aka Phantom)</td>
+<td>Using a proxy(fk-w3-agent i.e Phantom)</td>
 </tr>
 <tr>
 <td><img src="https://github.com/Flipkart/phantom/raw/master/docs/Config-php.png"</img></td>
