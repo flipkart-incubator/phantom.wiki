@@ -11,3 +11,18 @@ Content delivery web-sites like [Flipkart](http://www.flipkart.com) may be class
 * Provides good agility, especially when starting out to create the website and going through quick iterations of build-deploy-validate-build.
 
 However, the process-per-request model of these technologies result in applications incurring a high cost for making parallel calls, IO intensive operations, aggregation of calls, etc. The cost is amplified at scale - at tens of millions of calls per day, and result in large deployment footprints of web-servers.
+
+The following illustrations from Siddhartha Reddy's(Architect at Flipkart) presentation on [Lessons from scaling the Flipkart website](http://www.slideshare.net/slashn/slash-n-tech-talk-track-2-website-architecturemistakes-learnings-siddhartha-reddy) demonstrate the benefits of using a proxy:
+
+<table>
+<tr><td colspan="2"><b>Writing application logs to a file</b></td></tr>
+<tr>
+<td>Directly from PHP</td>
+<td>Using a proxy(fk-w3-agent aka Phantom)</td>
+</tr>
+<tr>
+<td><img src="https://github.com/Flipkart/phantom/raw/master/docs/Logging-php.png"</img></td>
+<td><img src="https://github.com/Flipkart/phantom/raw/master/docs/Logging-agent.png"</img></td>
+</tr>
+<tr><td colspan="2"></td></tr>
+</table>
