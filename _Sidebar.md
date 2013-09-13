@@ -1,5 +1,6 @@
 ### Table of Contents
 * [Phantom Wiki Home](https://github.com/Flipkart/phantom/wiki)
+* [[Phantom Architecture]]
 * [[Maven dependencies]]
 * [[Getting Started and Examples]]
 * [[Phantom monitoring and admin console]]
@@ -10,6 +11,5 @@
     * [[Other Protocol proxy]]
 * [[Sync vs Async proxy calls]]
 * [[Additional Configurations]]
-* [[Phantom Architecture]]
 * [[Phantom Libraries]]
     * [[Unix Domain Socket transport for Netty]]
