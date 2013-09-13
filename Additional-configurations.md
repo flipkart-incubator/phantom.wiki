@@ -30,3 +30,18 @@ The following optional Task handler configurations may be used:
     </property>
 </bean>
 ```
+
+### Thrift proxy configurations
+The following optional Thrift handler configurations may be used:
+
+```xml
+<bean id="CmsThriftProxy" class="com.flipkart.phantom.thrift.impl.proxy.DefaultThriftProxy">
+    <property name="thriftServiceClass" value="thrift.ArithmeticService"/>
+    <!-- Additional Hystrix Properties (optional) -->
+    <property name="executorTimeouts">
+        <map>
+            <entry key="commandName" value="timeOut" />
+        </map>
+    </property>    
+</bean>
+```
