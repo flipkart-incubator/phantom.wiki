@@ -9,6 +9,7 @@
     * [[Command Protocol]]
     * [[Other Protocol proxy]]
 * [[Sync vs Async proxy calls]]
+* [[Additional Configurations]]
 * [[Phantom Architecture]]
 * [[Phantom Libraries]]
     * [[Unix Domain Socket transport for Netty]]
