@@ -5,14 +5,14 @@ The following optional Task handler configurations may be used:
 
 ```xml
 <bean class="com.xxx.phantom.handlers.AgentCacheTaskHandler">
-    <!-- Initialization commands (optional)	
+    <!-- Initialization commands (optional) -->
     <property name="initializationCommands">
         <map>
             <entry key="commandName" value="AgentCacheConfig" />
             <entry key="Max" value="12000" />
 	</map>
     </property>
-    <!--	Additional Hystrix Properties (optional)	
+    <!-- Additional Hystrix Properties (optional) -->
     <property name="executorTimeouts">
         <map>
             <entry key="commandName" value="timeOut" />
@@ -28,6 +28,5 @@ The following optional Task handler configurations may be used:
             <entry key="commandName" value="threadPoolSize" />
         </map>
     </property>
- -->
 </bean>
 ```
