@@ -37,5 +37,3 @@ The following illustrations from a presentation on [Lessons from scaling the Fli
 </tr>
 <tr><td colspan="2"></td></tr>
 </table>
-
-<iframe src="//player.vimeo.com/video/71766587?autoplay=1&amp;api=1" width="400" height="300" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
