@@ -1,4 +1,4 @@
-Phantom proxies also support protocol and transport specific additional configurations.
+Phantom proxies support protocol and transport specific additional configurations.
 
 ### Task handler configurations
 The following optional Task handler configurations may be used:
@@ -32,7 +32,7 @@ The following optional Task handler configurations may be used:
 ```
 
 ### Thrift proxy configurations
-The following optional Thrift handler configurations may be used:
+The following optional Thrift proxy configurations may be used:
 
 ```xml
 <bean id="CmsThriftProxy" class="com.flipkart.phantom.thrift.impl.proxy.DefaultThriftProxy">
@@ -42,6 +42,8 @@ The following optional Thrift handler configurations may be used:
         <map>
             <entry key="commandName" value="timeOut" />
         </map>
-    </property>    
+    </property>  
+    <property name="proxyExecutorTimeout" value="500"/>
+    <property name="proxyThreadPoolSize" value="50"/>  
 </bean>
 ```
