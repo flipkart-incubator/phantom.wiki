@@ -23,7 +23,8 @@ Notice here that the fully qualified name of the target Thrift service i.e. `thr
     <property name="thriftServer" value="localhost" />
     <property name="thriftPort" value="8082" />
     <property name="thriftTimeoutMillis" value="1000" />
-    <property name="executorTimeout" value="500"/>
+    <property name="proxyExecutorTimeout" value="500"/>
+    <property name="proxyThreadPoolSize" value="50"/>
 </bean>
 ```
 The following configuration options and features are worth noting:
@@ -31,4 +32,5 @@ The following configuration options and features are worth noting:
    * The host address where the target Thrift service is deployed. May also point to the load balancer fronting a cluster of servers.
    * The port where the target Thrift service is running
    * The Thrift service call timeout i.e. socket timeout in executing the call
-   * The execution timeout i.e. the maximum total latency that is acceptable after which the call fails and execution control goes into fallback mode.
+   * The execution timeout i.e. the maximum total latency that is acceptable after which the call fails 
+   * The proxy's thread pool size which controls maximum concurrent executions and after which calls are rejected
