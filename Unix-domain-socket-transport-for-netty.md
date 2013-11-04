@@ -13,6 +13,12 @@ This Maven artifacts follows the same versioning number as Phantom releases and 
 | com.flipkart.phantom    | netty-uds   |  $Phantom_release_version           
 
 ## Building the transport
+Note that the [junixsocket](https://code.google.com/p/junixsocket/) library is distributed via the downloads page of the project site [junixsocket downloads]https://code.google.com/p/junixsocket/downloads/list. The Java binaries will need to be added to your local Maven repository (or) a local Artifactory (if one exists) using these identifiers:
+```xml
+<groupId>org.newsclub</groupId>
+<artifactId>junixsocket</artifactId>
+<version>1.3</version>
+``` 
 Build is required only if code is modified, else use stable releases from distribution repository.
 * git clone Phantom
 * cd to netty-uds
