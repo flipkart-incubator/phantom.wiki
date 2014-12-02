@@ -14,3 +14,8 @@ The following core components in Phantom are instrumented in order to support tr
 * Executors i.e. Hystrix Command wrappers for handlers - these components are instrumented to emit client traces for all outgoing calls to services. The Http implementation additionally also copies active trace information onto request headers.
 * Task context (as described in [[Nesting calls]]) - copies active trace information to nested calls on handlers when `TaskResult executeCommand(String commandName, byte[] data, Map<String,String> params)` is called. A sample trace with nested calls is shown below:
 ![Nested tracing](https://github.com/Flipkart/phantom/raw/master/docs/Zipkin-trace.png)
+
+## Span Collectors
+
+Phantom uses the ![Trooper](https://github.com/regunathb/Trooper) Event framework libraries to publish service proxy events to logical VM endpoints like `evt://com.flipkart.phantom.events.HTTP_HANDLER`. The events contain useful information about Hystrix events like Success, Failure, Fallback, Thread pool rejections etc. These events are consumed from these endpoints by consumers like the `RequestLogger` that logs these events to file.
+The tracing implementation i.e. a Brave `SpanCollector` piggybacks on this implementation to emit service proxy events containing Zipkin `Span` information to the logical VM endpoint `evt://com.flipkart.phantom.events.TRACING_COLLECTOR`. This indirection provides a useful abstraction to span emitting and collection/forwarding. The `PushToZipkinEventConsumer` class is a event consumer that consumes the emitted Span data and forwards it to any Thrift interface that can receive and store Span data such as the Brave Flume agent or the Zipkin Collector process.
