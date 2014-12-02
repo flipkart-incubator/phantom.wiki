@@ -1,4 +1,7 @@
 Distributed tracing is quite a useful feature to have in a micro-services environment. Phantom's support for this is based on Twitter's [Zipkin](http://twitter.github.io/zipkin/index.html) which is an open source implementation of Google [Dapper](http://research.google.com/pubs/pub36356.html) paper. Zipkin is implemented in Scala. Phantom uses  [Brave](https://github.com/kristofa/brave) Java distributed tracing implementation that is compatible with Zipkin. The Collector, Query and Web interfaces of Zipkin are deployed as-is following the : [Zipkin Install](http://twitter.github.io/zipkin/install.html). 
 
+The tracing instrumentation using Brave libraries in Phantom is as shown below:
+![Phantom tracing design](https://github.com/Flipkart/phantom/raw/master/docs/Phantom-tracing.png)
+
 Phantom can participate in a distributed trace (or initiate one) where-in all calls to deployed handlers are instrumented to emit spans. The core libraries take care of copying relevant span information across threads (Netty worker, Hystrix command processor) and this support extends to Http, Thrift and Command protocols.
 For Http, the trace and parent span information is also copied onto Http request headers so that downstream services invoked by Phantom handlers can also participate in the trace initiated by Phantom or its client.
