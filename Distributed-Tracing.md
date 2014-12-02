@@ -23,3 +23,23 @@ The events are consumed from endpoints by consumers like the `RequestLogger` tha
 The tracing implementation i.e. a Brave `SpanCollector` piggybacks on this implementation to emit service proxy events containing Zipkin `Span` information to the logical VM endpoint `evt://com.flipkart.phantom.events.TRACING_COLLECTOR`. This indirection provides a useful abstraction to span emitting and collection/forwarding. 
 
 The `PushToZipkinEventConsumer` class is an Event consumer that consumes the emitted Span data from `evt://com.flipkart.phantom.events.TRACING_COLLECTOR` endpoint and forwards it to any Thrift interface that can receive and store Span data such as the Brave Flume agent or the Zipkin Collector process.
+A sample configuration for using this span collector is available in [Http proxy with tracing](https://github.com/Flipkart/phantom/blob/master/sample-http-proxy/src/main/resources/external/spring-proxy-listener-config.xml) as shown below:
+
+```xml
+<bean id="zipkinCollector" class="com.flipkart.phantom.event.consumer.PushToZipkinEventConsumer">
+    <property name="requestLogger" ref="commonRequestLogger"/>
+    <property name="zipkinSpanCollector">
+    	<!-- Point to a Thrift endpoint that can process and store spans -->
+        <bean class="com.github.kristofa.brave.zipkin.ZipkinSpanCollector">
+			<constructor-arg index="0" value="localhost"/>
+      		<constructor-arg index="1" value="9410"/>                
+        </bean>
+    </property>
+    <property name="subscriptions">
+        <list>
+	    <!-- This consumer is interested only in tracing events -->
+            <value>evt://com.flipkart.phantom.events.TRACING_COLLECTOR</value>
+        </list>
+    </property>
+</bean>
+```
