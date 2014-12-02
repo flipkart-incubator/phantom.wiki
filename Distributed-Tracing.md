@@ -1,0 +1,2 @@
+Phantom can participate in a distributed trace where-in all calls to deployed handlers are instrumented to emit spans. The core libraries take care of copying relevant span information across threads (Netty worker, Hystrix processor) and this support extends to Http, Thrift and Command protocols.
+For Http, the trace and parent span information is also copied onto Http request headers so that downstream services invoked by Phantom handlers can also participate in the trace initiated by Phantom or its client.
