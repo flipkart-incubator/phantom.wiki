@@ -45,9 +45,9 @@ A sample configuration for using this span collector is available in [Http proxy
 ```
 
 ## Controlling sampling
-Sampling of requests is essential for low overhead distributed tracing as described by Zipkin and Dapper. It is also necessary to let tracing instrumentation turned-on by default in production deployments but incur minimal overheads of data capture and storage. Sampling is controlled using one or both mechanisms described below:
-* For traces originating outside Phantom (say in the client app) - In this scenario, the trace in initiated externally and Phantom only participates in it by emitting spans for handler calls. Tracing can be switched on/off by setting the request header attribute : `X-B3-Sampled` to `true` or `false`. Additionally each deployed handler may be configured with a Brave `TraceFilter` implementation that can override emitting spans for that handler.
-* For traces originating within Phantom (say when a Http, Thrift or Command proxy is deployed) - This is controlled by configuring a Brave `TraceFilter` implementation on Phantom's protocol specific Netty channel handlers i.e. `HttpChannelHandler`, `AsyncCommandProcessingChannelHandler`, `CommandProcessingChannelHandler`, `ThriftChannelHandler`. Tracing is turned off by default for these handlers. It may be turned on with a suitable implementation like the Brave Zookeeper based tracing filter : `ZooKeeperSamplingTraceFilter` or a simple `FixedSampleRateTraceFilter` in [Http proxy with tracing](https://github.com/Flipkart/phantom/blob/master/sample-http-proxy/src/main/resources/external/spring-proxy-listener-config.xml) example as shown below:
+Sampling of requests is essential for low overhead distributed tracing as described by Zipkin and Dapper. It is also necessary to leave tracing instrumentation turned-on by default in production deployments but incur minimal overheads in data capture and storage. Sampling is controlled using one or both mechanisms described below:
+* For traces originating outside Phantom (say in the client app) - In this scenario, the trace in initiated externally and Phantom only participates in it by emitting spans for handler calls. Tracing can be switched on/off by setting the request header attribute : `X-B3-Sampled` to `true` or `false`. Additionally each deployed handler may be configured with a Brave `TraceFilter` implementation to override emitting spans for that handler.
+* For traces originating within Phantom (say when a Http, Thrift or Command proxy is deployed) - This is controlled by configuring a Brave `TraceFilter` implementation on Phantom's protocol specific Netty channel handlers i.e. `RoutingHttpChannelHandler` or one of its sub-types, `AsyncCommandProcessingChannelHandler`, `CommandProcessingChannelHandler`, `ThriftChannelHandler`. Tracing is turned-off by default for these handlers. It may be turned on with a suitable implementation like the Brave Zookeeper based tracing filter : `ZooKeeperSamplingTraceFilter` or a simple `FixedSampleRateTraceFilter` in [Http proxy with tracing](https://github.com/Flipkart/phantom/blob/master/sample-http-proxy/src/main/resources/external/spring-proxy-listener-config.xml) example as shown below:
 
 ```xml
 <bean id="httpRequestHandler" class="com.flipkart.phantom.runtime.impl.server.netty.handler.http.HttpChannelHandler" scope="prototype">
@@ -57,6 +57,7 @@ Sampling of requests is essential for low overhead distributed tracing as descri
     <property name="eventProducer" ref="serviceProxyEventProducer"/>
     <property name="eventDispatchingSpanCollector" ref="eventDispatchingSpanCollector"/>
     <property name="traceFilter">
+        <!-- Trace every call -->
         <bean class="com.github.kristofa.brave.FixedSampleRateTraceFilter">
 	    <constructor-arg index="0" value="1"/>                
         </bean>
