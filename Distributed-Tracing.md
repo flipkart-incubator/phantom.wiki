@@ -12,4 +12,5 @@ The following core components in Phantom are instrumented in order to support tr
 
 * Socket Listeners i.e. Netty Channel Handlers - these components are instrumented to start a new Server trace, disable tracing for the request or participate in a trace that was initiated by the client application. Also takes care of copying active trace related information to handler requests that originate here.
 * Executors i.e. Hystrix Command wrappers for handlers - these components are instrumented to emit client traces for all outgoing calls to services. The Http implementation additionally also copies active trace information onto request headers.
-* Task context (as described in [[Nesting calls]]) - copies active trace information to nested calls on handlers when `TaskResult executeCommand(String commandName, byte[] data, Map<String,String> params)` is called.
+* Task context (as described in [[Nesting calls]]) - copies active trace information to nested calls on handlers when `TaskResult executeCommand(String commandName, byte[] data, Map<String,String> params)` is called. A sample trace with nested calls is shown below:
+![Nested tracing](https://github.com/Flipkart/phantom/raw/master/docs/Zipkin-trace.png)
