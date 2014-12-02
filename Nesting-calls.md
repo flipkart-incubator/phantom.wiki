@@ -1,7 +1,7 @@
 Phantom supports making nested calls to deployed handlers. This is often used where a handler receiving a request needs to invoke functionality implemented by one or more handlers either synchronously or asynchronously. This feature is supported via the `TaskContext` interface.
 
 An implementation of `TaskContext` is initialized at the end of Phantom bootstrap sequence that may be used to invoke any registered handler in the registry via its command name and appropriate call parameters.
-A typical call sequence for a number of commands supported by the sample `ArithmeticTaskHandler` is as follows:
+A sample use of the 'TaskContext' within a handler to invoke methods supported by the sample `ArithmeticTaskHandler` is as follows:
 
 ```xml
 Map<String,String> paramsMap = new HashMap<String,String>();
