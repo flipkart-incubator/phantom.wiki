@@ -17,5 +17,9 @@ The following core components in Phantom are instrumented in order to support tr
 
 ## Span Collectors
 
-Phantom uses the [Trooper](https://github.com/regunathb/Trooper) Event framework libraries to publish service proxy events to logical VM endpoints like `evt://com.flipkart.phantom.events.HTTP_HANDLER`. The events contain useful information about Hystrix events like Success, Failure, Fallback, Thread pool rejections etc. These events are consumed from these endpoints by consumers like the `RequestLogger` that logs these events to file.
-The tracing implementation i.e. a Brave `SpanCollector` piggybacks on this implementation to emit service proxy events containing Zipkin `Span` information to the logical VM endpoint `evt://com.flipkart.phantom.events.TRACING_COLLECTOR`. This indirection provides a useful abstraction to span emitting and collection/forwarding. The `PushToZipkinEventConsumer` class is a event consumer that consumes the emitted Span data and forwards it to any Thrift interface that can receive and store Span data such as the Brave Flume agent or the Zipkin Collector process.
+Phantom uses the [Trooper](https://github.com/regunathb/Trooper) Event framework libraries to publish service proxy events to logical VM endpoints like `evt://com.flipkart.phantom.events.HTTP_HANDLER`. The events contain useful information about Hystrix events like Success, Failure, Fallback, Thread pool rejections etc. 
+The events are consumed from endpoints by consumers like the `RequestLogger` that logs the events to file.
+
+The tracing implementation i.e. a Brave `SpanCollector` piggybacks on this implementation to emit service proxy events containing Zipkin `Span` information to the logical VM endpoint `evt://com.flipkart.phantom.events.TRACING_COLLECTOR`. This indirection provides a useful abstraction to span emitting and collection/forwarding. 
+
+The `PushToZipkinEventConsumer` class is an Event consumer that consumes the emitted Span data from `evt://com.flipkart.phantom.events.TRACING_COLLECTOR` endpoint and forwards it to any Thrift interface that can receive and store Span data such as the Brave Flume agent or the Zipkin Collector process.
