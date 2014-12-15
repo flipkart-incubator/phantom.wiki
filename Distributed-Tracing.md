@@ -15,6 +15,8 @@ The following core components in Phantom are instrumented in order to support tr
 * Task context (as described in [[Nesting calls]]) - copies active trace information to nested calls on handlers when `TaskResult executeCommand(String commandName, byte[] data, Map<String,String> params)` is called. A sample trace with nested calls is shown below:
 ![Nested tracing](https://github.com/Flipkart/phantom/raw/master/docs/Zipkin-trace.png)
 
+Phantom also provides support for initializing traces in Java Servlet containers. This is available as a servlet filter `ServletTraceFilter` that may be suitably initialized and configured using standard filter definitions in `web.xml` deployment configuration files. This feature is useful when tracing [[Web APIs using Phantom]]. 
+
 ## Span Collectors
 
 Phantom uses the [Trooper](https://github.com/regunathb/Trooper) Event framework libraries to publish service proxy events to logical VM endpoints like `evt://com.flipkart.phantom.events.HTTP_HANDLER`. The events contain useful information about Hystrix events like Success, Failure, Fallback, Thread pool rejections etc. 
