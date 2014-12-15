@@ -14,4 +14,5 @@
 * [[Phantom Libraries]]
     * [[Unix Domain Socket transport for Netty]]
 * [[Nesting calls]]
+* [[Web APIs using Phantom]]
 * [[Distributed Tracing]]
