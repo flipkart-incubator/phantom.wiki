@@ -1,1 +1,1 @@
-While Phantom may be used as a Reverse Proxy as described here : [[Phantom Wiki Home]], it can also be used as an API container i.e. for deploying a Http service/API endpoint.
+While Phantom may be used as a Reverse Proxy as described here : [[Home]], it can also be used as an API container i.e. for deploying a Http service/API endpoint.
