@@ -23,7 +23,7 @@ Phantom also provides support for initializing traces in Java Servlet containers
 </listener> 
 ```
 This listener locates a file by name `common-web-config.xml` in the configuration deployment directory i.e. `/resources/external`, and if present, creates a Spring Application Context containing common proxy and web beans that would serve as parent for the concerned web application. `common-web-config.xml` contains the tracing filter declaration and other event producer-consumer beans required by tracing. A sample is available here : [Web API Tracing](https://github.com/Flipkart/phantom/blob/master/runtime/src/main/resources/external/common-web-config.xml)
-* Again edit the web application/API `web.xml` and add the Spring `DelegatingFilterProxy` as a filter and specify URI mappings that it handles:
+* Again edit the web application/API `web.xml` and add the Spring `DelegatingFilterProxy` as a filter and specify URL pattern mapping:
 ```xml
 <filter>
     <filter-name>ServletTraceFilter</filter-name>
@@ -31,9 +31,10 @@ This listener locates a file by name `common-web-config.xml` in the configuratio
 </filter>
 <filter-mapping>
     <filter-name>ServletTraceFilter</filter-name>
-    <url-pattern>/*</url-pattern>
+    <url-pattern>/apis</url-pattern>
 </filter-mapping>	
 ```
+This will ensure that all requests to the URL pattern `/apis` will be intercepted and traced by the Phantom tracing filter.
 
 ## Span Collectors
 
