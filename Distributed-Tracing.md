@@ -15,7 +15,25 @@ The following core components in Phantom are instrumented in order to support tr
 * Task context (as described in [[Nesting calls]]) - copies active trace information to nested calls on handlers when `TaskResult executeCommand(String commandName, byte[] data, Map<String,String> params)` is called. A sample trace with nested calls is shown below:
 ![Nested tracing](https://github.com/Flipkart/phantom/raw/master/docs/Zipkin-trace.png)
 
-Phantom also provides support for initializing traces in Java Servlet containers. This is available as a servlet filter `ServletTraceFilter` that may be suitably initialized and configured using standard filter definitions in `web.xml` deployment configuration files. This feature is useful when tracing [[Web APIs using Phantom]]. 
+Phantom also provides support for initializing traces in Java Servlet containers. This is available as a servlet filter `ServletTraceFilter` that may be suitably initialized and configured using standard filter definitions in `web.xml` deployment configuration files. This feature is useful when tracing [[Web APIs using Phantom]] as explained below:
+* Edit the web application/API `web.xml` and register Phantom web app event listener (`WebContextLoaderListener`) as follows:
+```xml
+<listener>
+    <listener-class>com.flipkart.phantom.runtime.impl.spring.web.WebContextLoaderListener</listener-class>
+</listener> 
+```
+This listener locates a file by name `common-web-config.xml` in the configuration deployment directory i.e. `/resources/external`, and if present, creates a Spring Application Context containing common proxy and web beans that would serve as parent for the concerned web application. `common-web-config.xml` contains the tracing filter declaration and other event producer-consumer beans required by tracing. A sample is available here : [Web API Tracing](https://github.com/Flipkart/phantom/blob/master/runtime/src/main/resources/external/common-web-config.xml)
+* Again edit the web application/API `web.xml` and add the Spring `DelegatingFilterProxy` as a filter and specify URI mappings that it handles:
+```xml
+<filter>
+    <filter-name>ServletTraceFilter</filter-name>
+    <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
+</filter>
+<filter-mapping>
+    <filter-name>ServletTraceFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>	
+```
 
 ## Span Collectors
 
