@@ -51,7 +51,7 @@ A sample configuration for using this span collector is available in [Http proxy
     <property name="requestLogger" ref="commonRequestLogger"/>
     <property name="spanCollector">
         <bean class="com.flipkart.phantom.task.impl.collector.DelegatingZipkinSpanCollector">
-	    <property name="zipkinCollectorHost" value="localhost"/>
+            <property name="zipkinCollectorHost" value="localhost"/>
             <property name="zipkinCollectorPort" value="9410"/>                
         </bean>
     </property>
