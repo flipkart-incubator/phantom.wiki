@@ -49,16 +49,14 @@ A sample configuration for using this span collector is available in [Http proxy
 ```xml
 <bean id="zipkinCollector" class="com.flipkart.phantom.event.consumer.PushToZipkinEventConsumer">
     <property name="requestLogger" ref="commonRequestLogger"/>
-    <property name="zipkinSpanCollector">
-    	<!-- Point to a Thrift endpoint that can process and store spans -->
-        <bean class="com.github.kristofa.brave.zipkin.ZipkinSpanCollector">
-			<constructor-arg index="0" value="localhost"/>
-      		<constructor-arg index="1" value="9410"/>                
+    <property name="spanCollector">
+        <bean class="com.flipkart.phantom.task.impl.collector.DelegatingZipkinSpanCollector">
+	    <property name="zipkinCollectorHost" value="localhost"/>
+            <property name="zipkinCollectorPort" value="9410"/>                
         </bean>
     </property>
     <property name="subscriptions">
         <list>
-	    <!-- This consumer is interested only in tracing events -->
             <value>evt://com.flipkart.phantom.events.TRACING_COLLECTOR</value>
         </list>
     </property>
