@@ -16,7 +16,7 @@ Follow these steps to setup and run your first Phantom Http proxy:
 * Start the proxy in `sample-http-proxy` directory:
 
 ```xml
-java -cp "./target/lib/*" \
+java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/lib/*" \
 org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 ./src/main/resources/external/bootstrap.xml
 ```
@@ -69,7 +69,7 @@ java -cp "./target/*:./target/lib/*" thrift.Server
 * Start the proxy in `sample-thrift-proxy` directory:
 
 ```xml
-java -cp "./target/*:./target/lib/*" \
+java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/*:./target/lib/*" \
 org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 ./src/main/resources/external/bootstrap.xml
 ```
